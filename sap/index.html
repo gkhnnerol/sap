@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>SAP kod bulucu</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#c92a16">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SAP kod">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#fff;--ink:#1d1210;--soft:#6d5752;--red:#c92a16;--act:#c92a16;--tint:#fdeeea;--line:#ecd9d4;--sun:#ffd23f}
+@supports(color:light-dark(#fff,#000)){:root{color-scheme:light dark;--bg:light-dark(#fff,#170f0e);--ink:light-dark(#1d1210,#fbefec);--soft:light-dark(#6d5752,#c3aaa4);--red:light-dark(#c92a16,#b32512);--act:light-dark(#c92a16,#ff8570);--tint:light-dark(#fdeeea,#2a1a17);--line:light-dark(#ecd9d4,#43302b);--sun:#ffd23f}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.w{max-width:760px;margin:auto;padding-inline:16px}
+h1,h2,p{margin:0}h2{font-size:20px;line-height:1.2}
+.main{background:var(--red);color:#fff;border-radius:12px;padding:10px 20px;font-weight:800}
+.sec{background:var(--tint);border-radius:12px;padding:10px 20px;font-weight:600}
+.main:disabled{opacity:.5}
+.soft{color:var(--soft);font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--red);color:#fff;padding-block:12px 20px}
+header :focus-visible{outline-color:#fff}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}
+.bar button{font-weight:600;padding:0 14px;border-radius:12px;background:#0003}
+.bar b{font-weight:800}
+h1{font-size:clamp(32px,8vw,44px);line-height:1.05;font-weight:800;margin:14px 0 14px;text-wrap:balance;overflow-wrap:anywhere}
+#q{width:100%;height:50px;border:0;border-radius:12px;background:#fff;color:#1d1210;padding:0 16px;font-size:16px}
+#q::placeholder{color:#75605b}
+#crumbs:not(:empty){margin-bottom:12px}
+#crumbs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}#crumbs button{flex:none}
+#crumbs button{background:#0003;white-space:nowrap;border-radius:22px;padding:0 14px;font-size:15px;font-weight:600}
+.bar b,#back{margin-right:auto}
+#note{background:var(--sun);color:#1d1210;font-size:15px;padding-block:8px}
+main{padding-block:20px 48px}
+</style>
+<header><div class="w">
+  <div class="bar"><button id="back" type="button" hidden>← Geri</button><b id="brand">SAP kod bulucu</b><button id="manage" type="button" hidden>Excel yükle</button></div>
+  <h1 id="title">Hangi ürün?</h1>
+  <div id="crumbs"></div>
+  <input id="q" hidden type="search" autocomplete="off" aria-label="Ürün veya SAP kodu ara" placeholder="Model, renk veya SAP kodu ara">
+</div></header>
+<div id="note" role="status" hidden><div class="w"></div></div>
+
+<style>
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,46%),1fr));gap:12px}
+.tiles button{background:var(--tint);border-radius:18px;padding:16px 16px 14px;text-align:left;display:grid;gap:10px}
+.tiles svg{height:108px;width:100%}
+.tiles b{font-size:19px;font-weight:800;line-height:1.2}
+.tiles button{position:relative;align-content:start;transition:transform .12s}.tiles button:active{transform:scale(.97)}
+.tiles small{color:var(--soft);font-size:15px;font-weight:500;display:block}
+.t0{background:light-dark(#ffe6d6,#573625)!important}.t1{background:light-dark(#e3ecfb,#2c3d59)!important}.t2{background:light-dark(#fff1c4,#50431f)!important}.t3{background:light-dark(#fde2e8,#56303b)!important}.t4{background:light-dark(#dcf1ea,#234a41)!important}.t5{background:light-dark(#ece6fa,#3f365c)!important}
+.fan{overflow:hidden;margin-inline:-16px;display:flex;justify-content:center;height:108px}.fan svg{width:150px;flex:none;margin-inline:-54px;height:108px}.duo{position:relative;height:108px}.duo svg{position:absolute;width:64%;height:78px;left:-5%;top:0}.duo svg+svg{left:auto;right:-6%;top:auto;bottom:0}
+.gb b{font-size:40px;line-height:1}.gb button{min-height:116px;align-content:end}.gb b span{font-size:19px;margin-left:5px}
+.pic{width:62px;height:62px;border-radius:14px;flex:none;display:grid;place-items:center}.pic svg{width:58px;height:50px}.list .pic+b{overflow-wrap:anywhere}
+.list.rich button{min-height:84px}.sw{display:flex;gap:5px;margin-top:6px}.sw span{width:16px;height:16px;border-radius:50%;border:1px solid light-dark(#0003,#fff6)}
+.list{border-top:1px solid var(--line)}
+.list button{width:100%;min-height:62px;display:flex;align-items:center;gap:14px;text-align:left;border-bottom:1px solid var(--line);padding:10px 4px}
+.list button:hover{background:var(--tint)}
+.list b{font-size:19px;font-weight:600;flex:1;line-height:1.25}
+.list small{font-size:15px;color:var(--soft);display:block;font-weight:400}
+.list i{color:var(--act);font-style:normal;font-size:22px}
+.dot{width:34px;height:34px;border-radius:50%;flex:none;border:1px solid #0003;box-shadow:inset -5px -5px 8px #0002}
+.res{background:var(--tint);border-radius:22px;padding:24px 20px;display:grid;justify-items:center;gap:14px;text-align:center}
+.res svg{height:210px;max-width:100%}
+.code{font-size:clamp(26px,9.2vw,60px);line-height:1.05;font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;user-select:all}
+.tag{background:var(--sun);color:#1d1210;border-radius:8px;padding:3px 10px;font-weight:600;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.res .sec{background:var(--bg)}
+.recent{margin-top:28px}.recent h2{margin-bottom:10px}
+.empty{padding:36px 0;display:grid;gap:14px;justify-items:start}
+</style>
+<style>
+#lock{padding-block:24px 48px}#lock form{display:grid;grid-template-columns:1fr;gap:14px;max-width:420px;margin:0}
+#lock .chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:400;font-size:16px}
+#lock .chk input{width:22px;height:22px;accent-color:var(--act)}
+</style>
+<section class="w" id="lock" hidden><form id="lf">
+  <p class="soft">Bu bölüm listeyi değiştirir, o yüzden şifreli. Kod aramak için şifre gerekmez.</p>
+  <label>Şifre<input id="pw" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false"></label>
+  <label class="chk"><input id="show" type="checkbox">Şifreyi göster</label>
+  <button class="main" id="open">Aç</button><p class="msg" id="lm" role="status"></p>
+</form></section>
+<main class="w" id="view" aria-live="polite"><p class="soft">Liste yükleniyor…</p></main>
+
+<style>
+#admin{padding-block:20px 48px;display:grid;gap:28px}
+#admin section{display:grid;gap:12px}
+form{display:grid;gap:12px}
+label{font-weight:600;font-size:15px;display:grid;gap:4px}
+label input,select{border:1px solid var(--soft);border-radius:10px;background:var(--bg);color:var(--ink);padding:10px 12px;font:400 16px Figtree,system-ui,sans-serif;width:100%;min-height:48px}
+.msg{font-weight:600;white-space:pre-line}
+.pick{display:grid;place-items:center;text-align:center;gap:4px;min-height:130px;border:2px dashed var(--act);border-radius:18px;background:var(--tint);cursor:pointer;padding:18px;font-size:19px;font-weight:800;overflow-wrap:anywhere}
+.pick input{position:absolute;opacity:0;width:1px;height:1px;padding:0;min-height:0}
+.pick:focus-within{outline:3px solid var(--act);outline-offset:2px}.pick.over{border-style:solid}
+.pick small{font-weight:400;font-size:15px;color:var(--soft)}
+.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.nums div{background:var(--tint);border-radius:14px;padding:12px 14px;font-size:15px}
+.nums b{display:block;font-size:32px;line-height:1.1;font-weight:800}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:600;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:'›';margin-left:auto;font-size:22px;color:var(--act)}details[open]>summary::after{transform:rotate(90deg)}
+#toks{font-weight:400;color:var(--soft);margin-left:8px}
+#tf{padding-bottom:16px}
+details ul{list-style:none;margin:0;padding:0 0 12px}details li{padding:8px 0;border-top:1px solid var(--line);font-size:15px;overflow-wrap:anywhere}
+li b{font-weight:600}li span{display:block;color:var(--soft)}
+#admin .chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:400;font-size:16px}
+#admin .chk input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--act)}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+#rl [aria-pressed=true]{background:var(--tint)}#rl [aria-pressed=true] b{text-decoration:line-through}#rl button>small{color:var(--act);font-weight:600}
+.multi{display:grid;gap:10px;justify-items:center}
+</style>
+<div class="w" id="admin" hidden>
+  <section>
+    <label class="pick" id="drop"><input id="xf" type="file" accept=".xlsx,.xls,.xlsm,.xlsb,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv"><span id="xn">Excel dosyasını seç</span><small>Dosya bu cihazda okunur, kendisi hiçbir yere gönderilmez.</small></label>
+    <p class="msg" id="xm" role="status"></p>
+  </section>
+  <section id="mapper" hidden><h2>Sütunlar doğru mu?</h2>
+    <label id="shl" hidden>Sayfa<select id="sheet"></select></label>
+    <div class="cols" id="cols"></div></section>
+  <section id="plan" hidden><h2>Ne değişecek?</h2><div class="nums" id="nums"></div>
+    <label class="chk" id="dropl"><input id="dropm" type="checkbox"><span id="dropt"></span></label><div id="lists"></div></section>
+  <section id="remover"><h2>Ürün çıkar</h2>
+    <label>Çıkarılacak ürünü ara<input id="rq" type="search" autocomplete="off" placeholder="Model, renk veya SAP kodu"></label>
+    <p class="msg" id="rm" role="status"></p><div id="rl"></div></section>
+  <section id="savebox" hidden>
+    <div class="acts"><button class="main" id="pub" type="button">Herkes için güncelle</button><button class="sec" id="loc" type="button">Sadece bu cihazda dene</button></div>
+    <p class="soft">Herkes için güncellenen listeyi, bağlantıyı bilen herkes şifresiz görebilir.</p>
+    <p class="msg" id="sm" role="status"></p></section>
+  <section id="tools">
+    <details id="tokd"><summary>Yayın anahtarı<span id="toks"></span></summary>
+      <form id="tf"><p class="soft">Listeyi herkes için güncelleyecek cihaza bir kez girilir. Anahtar şifreli olarak yalnızca bu cihazda durur.</p>
+      <label>GitHub anahtarı<input id="tok" type="password" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+      <div class="acts"><button class="main" id="toksave">Anahtarı kaydet</button><button class="sec" id="tokdel" type="button" hidden>Anahtarı sil</button></div><p class="msg" id="tm" role="status"></p></form></details>
+    <button class="sec" id="undo" type="button" hidden>Önceki listeye dön</button>
+  </section>
+</div>
+
+<script src="excel.js?v=20261226f"></script>
+<script src="cizim.js?v=20261226c"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const low=s=>String(s).toLocaleLowerCase('tr').replace(/\s+/g,' ').trim();
+const cmp=(a,b)=>a.localeCompare(b,'tr',{numeric:true,sensitivity:'base'});
+
+/* Liste sap-liste.json dosyasında açık durur. Şifre yalnızca Excel bölümünü açar ve yayın anahtarını şifreler; KONTROL şifrenin doğruluğunu sınar. */
+const SALT='9AWjDjsg3hFu2l2Rv0wTxA==',ROUNDS=600000,KONTROL='OcGqBsMi0XW+zMD1Qbdc6uRuo74ufNQsAS9VNCGi7r7b';
+/* Eski şifreyle saklanmış yayın anahtarını yeni şifreye taşımak için, yeni şifreyle kilitli */
+const ESKI='/YFtIRz6IQRdIu/E4fFgJ3NSab1lpMmpytwjqfkzGcXdRFYOBv0lRVhUXxUfRr6LiLm3+ad+lcIdzsoRAOytoEszUN2HFb/l';
+/* Hangi hesap ve projede yayınlandığını adresten bulur: hesap.github.io/proje/ */
+const SAHIP=location.hostname.split('.')[0],PROJE=location.pathname.split('/').filter(x=>x&&!x.endsWith('.html'))[0]||SAHIP+'.github.io';
+const API=`https://api.github.com/repos/${SAHIP}/${PROJE}/contents/sap-liste.json`;
+const when=d=>new Date(d).toLocaleString('tr-TR',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
+const ORDER=['telefon','tablet','bilgisayar','akıllı saat','kulaklık','televizyon','hoparlör ve ses','oyun','kılıf ve koruma','şarj ve kablo','aksesuar','saat kordonu','tablet kalemi ve klavye','çanta','bilgisayar donanımı','monitör','projeksiyon','yazıcı','kamera ve drone','süpürge ve temizlik','ütü','kişisel bakım','mutfak','beyaz eşya','iklimlendirme','akıllı ev','scooter ve bisiklet','hizmet ve yazılım','diğer'];
+/* Kategoriye göre soru: [model, seçenek, renk]. Kılıflarda model yerine uyumlu cihaz durur. */
+const ASK={'akıllı saat':['','Hangi boyut?',''],'bilgisayar':['','Hangi donanım?',''],'televizyon':['','Kaç inç?',''],'kılıf ve koruma':['Hangi cihaz için?','','Hangi ürün?']};
+const HEX=[['kozmik turuncu','#e8702a'],['siyah titanyum','#2c2b2a'],['natürel titanyum','#b8b0a4'],['abis','#2b3a5c'],['burgonya','#6e1f2e'],['ada çayı','#a5b495'],['gece siyah','#1d1f26'],['gece rengi','#232a36'],['yıldız rengi','#efe5d6'],['uzay siyah','#1f1f22'],['uçuk altın','#efe0c4'],['açık pembe','#f5cdd6'],['nane','#b5dccb'],['jet siyah','#17171a'],['uzay gri','#5b5c61'],['gece yarısı','#232a36'],['gece mavisi','#26324d'],['yıldız ışığı','#efe5d6'],['sis mavisi','#9db4cf'],['gök mavisi','#c3d6e6'],['buz mavisi','#cfe0ee'],['deniz mavisi','#74a9ad'],['koyu mavi','#2b3a5c'],['laciverttaşı','#5468c4'],['lacivert','#24304f'],['adaçayı','#a5b495'],['lavanta','#cfc0e0'],['buzul','#c9dfe8'],['bordo','#6e1f2e'],['grafit','#47484c'],['turkuaz','#3db5b5'],['turuncu','#ef7d2d'],['kırmızı','#cc2430'],['kahve','#6f4a36'],['altın','#e3c69a'],['gold','#e3c69a'],['bej','#e2d4bd'],['krem','#f1e8d8'],['gümüş','#d9dadd'],['siyah','#222225'],['black','#222225'],['beyaz','#f7f6f3'],['white','#f7f6f3'],['pembe','#f0b3c4'],['yeşil','#7f9f84'],['sarı','#f2dc7d'],['mor','#a898c8'],['mavi','#7fa3cb'],['gri','#8d8f94']];
+const hex=c=>(HEX.find(h=>low(c).includes(h[0]))||[0,'#d3d5da'])[1];
+
+/* Diğer kategorilerin simgeleri */
+const D='#2a2526',N='#1d2233',RD='#c92a16',YL='#ffd23f',box=(x,y,w,h,r,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${o}/>`,cir=(x,y,r,f,o='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${o}/>`,pth=(d,f,o='')=>`<path d="${d}" fill="${f}" ${o}/>`;
+const ICON=[
+ [/televizyon|monitör/,(c,o)=>box(28,26,144,92,7,c,o)+box(34,32,132,78,3,N)+pth('M34 100 86 58l80 44v8H34z',RD)+pth('M34 110v-8l58-14 74 16v6z',YL)+pth('M70 118h60l6 14H64z',c,o)],
+ [/projeksiyon/,(c,o)=>pth('M124 74 190 40v84l-66-22z','#ffd23f88')+box(30,58,100,56,14,c,o)+cir(108,86,19,N)+cir(108,86,10,'#8fa8d8')+box(44,72,34,6,3,'#0003')+box(44,84,34,6,3,'#0003')+box(44,114,12,8,2,D)+box(104,114,12,8,2,D)],
+ [/hoparlör/,(c,o)=>box(62,10,76,140,16,c,o)+cir(100,46,18,D)+cir(100,46,7,'#8b8f96')+cir(100,104,29,D)+cir(100,104,13,'#8b8f96')],
+ [/oyun/,(c,o)=>pth('M62 48h76c22 0 34 26 36 58 1 22-20 24-30 8l-10-16H66l-10 16c-10 16-31 14-30-8 2-32 14-58 36-58z',c,o)+pth('M66 62h10v10h10v10H76v10H66V82H56V72h10z',D)+cir(132,66,6,RD)+cir(144,78,6,YL)+cir(120,78,6,'#5468c4')+cir(132,90,6,'#3db5b5')],
+ [/kılıf/,(c,o)=>box(60,6,80,148,18,c,o)+box(68,14,64,132,12,'#0002')+box(74,18,40,38,11,'#fff',o)+cir(86,30,7,D)+cir(102,30,7,D)+cir(86,46,7,D)],
+ [/kordon/,(c,o)=>box(84,6,32,148,12,c,o)+box(76,58,48,44,12,'#d9dadd',o)+cir(100,24,3,'#0005')+cir(100,36,3,'#0005')+cir(100,124,3,'#0005')+cir(100,136,3,'#0005')],
+ [/kalemi/,(c,o)=>`<g transform="rotate(38 100 80)">`+box(90,4,20,122,8,c,o)+pth('M90 124h20l-10 26z',D)+box(90,22,20,6,0,'#0003')+'</g>'],
+ [/çanta/,(c,o)=>pth('M76 44V32a14 14 0 0 1 14-14h20a14 14 0 0 1 14 14v12','none','stroke="#2a2526" stroke-width="7"')+box(38,42,124,96,16,c,o)+box(38,82,124,8,0,'#0003')+box(90,76,20,20,5,YL,o)],
+ [/donanım/,(c,o)=>box(20,82,112,50,9,c,o)+[0,1,2].map(r=>[0,1,2,3,4,5].map(x=>box(28+x*17,89+r*13,12,9,2,'#0004')).join('')).join('')+box(144,72,38,62,19,c,o)+box(160,82,6,16,3,D)+pth('M163 72V50c0-16-24-16-24-32','none','stroke="#8b8f96" stroke-width="4"')],
+ [/yazıcı/,(c,o)=>box(64,18,72,44,3,'#fff',o)+box(34,56,132,58,12,c,o)+box(58,92,84,46,3,'#fff',o)+box(68,104,64,5,2,'#0003')+box(68,116,44,5,2,'#0003')+cir(148,72,5,RD)],
+ [/kamera/,(c,o)=>pth('M74 40l8-14h36l8 14z',c,o)+box(30,38,140,88,14,c,o)+cir(100,82,34,D)+cir(100,82,22,N)+cir(92,74,7,'#8fa8d8')+cir(150,56,6,YL)],
+ [/süpürge/,(c,o)=>pth('M118 20 84 118','none','stroke="#8b8f96" stroke-width="8" stroke-linecap="round"')+box(98,14,46,44,14,c,o)+cir(121,36,11,D)+pth('M50 118h66a8 8 0 0 1 8 8v12H42v-12a8 8 0 0 1 8-8z',c,o)+box(42,136,82,7,3,RD)],
+ [/ütü/,(c,o)=>pth('M28 118c4-40 34-56 82-56h38l24 56z',c,o)+pth('M78 62c0-30 74-34 76 0','none','stroke="#2a2526" stroke-width="12" stroke-linecap="round"')+box(26,118,148,11,4,'#8b8f96')],
+ [/kişisel/,(c,o)=>pth('M96 88h26l10 58a6 6 0 0 1-6 7h-14a6 6 0 0 1-6-5z',c,o)+pth('M52 34h78a32 32 0 0 1 0 64H52z',c,o)+box(38,38,16,56,4,D)+cir(130,66,15,'#0003')+cir(130,66,6,D)],
+ [/mutfak/,(c,o)=>pth('M126 66h16a20 20 0 0 1 0 40h-18','none','stroke="#2a2526" stroke-width="8"')+pth('M46 54h84v50a28 28 0 0 1-28 28H74a28 28 0 0 1-28-28z',c,o)+pth('M68 40c-8-10 8-14 0-26M88 40c-8-10 8-14 0-26M108 40c-8-10 8-14 0-26','none','stroke="#a08f8a" stroke-width="5" stroke-linecap="round"')+box(36,136,104,8,4,RD)],
+ [/beyaz eşya/,(c,o)=>box(48,8,104,144,10,'#f7f6f3',o)+box(48,8,104,30,10,'#e4e3df',o)+cir(68,23,6,D)+box(108,17,32,12,3,N)+cir(100,94,38,'#8b8f96',o)+cir(100,94,28,N)+pth('M74 100c14-10 34 10 52-2a28 28 0 0 1-52 2z','#9db4cf')],
+ [/iklim/,(c,o)=>box(26,32,148,52,14,'#f7f6f3',o)+box(38,68,124,7,3,D)+cir(156,46,4,RD)+pth('M62 96c-10 12 10 18 0 32M100 96c-10 12 10 18 0 38M138 96c-10 12 10 18 0 32','none','stroke="#7fa3cb" stroke-width="7" stroke-linecap="round"')],
+ [/akıllı ev/,(c,o)=>pth('M76 104h48v16a10 10 0 0 1-10 10H86a10 10 0 0 1-10-10z','#8b8f96',o)+pth('M100 12a44 44 0 0 1 26 80c-4 4-4 8-4 14H78c0-6 0-10-4-14a44 44 0 0 1 26-80z',YL,o)+pth('M88 104V76l12 8 12-8v28','none','stroke="#c92a16" stroke-width="5"')],
+ [/scooter/,(c,o)=>pth('M122 22h24M134 22l14 92H62','none',`stroke="${D}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"`)+pth('M122 22h24M134 22l14 92H62','none',`stroke="${c}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"`)+cir(52,124,18,D)+cir(52,124,7,'#d9dadd')+cir(150,124,18,D)+cir(150,124,7,'#d9dadd')],
+ [/hizmet/,(c,o)=>pth('M100 10 156 30v44c0 38-24 62-56 78-32-16-56-40-56-78V30z',c,o)+pth('M72 80l20 20 38-42','none','stroke="#c92a16" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"')],
+ [/^diğer/,(c,o)=>pth('M36 54 100 26l64 28v66l-64 30-64-30z',c,o)+pth('M36 54l64 28 64-28M100 82v68','none','stroke="#0005" stroke-width="3"')+pth('M66 41l64 28v24l-14-6','none','stroke="#c92a16" stroke-width="6"')]];
+const art=(cat,c)=>{const k=low(cat),o='stroke="#0004" stroke-width="1.5"',s='fill="#0002"',
+ cam=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#17171c" stroke="#fff6"/><circle cx="${x-r*.3}" cy="${y-r*.3}" r="${r*.25}" fill="#8fa8d8"/>`;
+ const own=ICON.find(([r])=>r.test(k)),g=own?own[1](c,o):k.includes('telefon')?`<rect x="65" y="6" width="70" height="146" rx="14" fill="${c}" ${o}/><path d="M113 6h8a14 14 0 0 1 14 14v118a14 14 0 0 1-14 14h-8z" ${s}/><rect x="70" y="12" width="60" height="38" rx="11" fill="#fff3" ${o}/>${cam(83,23,7.5)}${cam(83,40,7.5)}${cam(103,31,7.5)}<circle cx="121" cy="22" r="3" fill="#fff8d8"/>`
+ :k.includes('tablet')?`<rect x="42" y="8" width="116" height="144" rx="12" fill="${c}" ${o}/><rect x="50" y="16" width="100" height="128" rx="5" fill="#1d2233"/><path d="M50 118 98 60l52 44v35a5 5 0 0 1-5 5H55a5 5 0 0 1-5-5z" fill="#c92a16"/><path d="M50 144V126l42-26 58 30v14z" fill="#ffd23f"/>`
+ :/bilgisayar|laptop|pc/.test(k)?`<rect x="38" y="24" width="124" height="88" rx="8" fill="${c}" ${o}/><rect x="44" y="30" width="112" height="76" rx="3" fill="#1d2233"/><path d="M44 90 90 52l66 40v14H44z" fill="#c92a16"/><path d="M44 106V98l50-16 62 18v6z" fill="#ffd23f"/><path d="M20 112h160l-6 12a6 6 0 0 1-5 3H31a6 6 0 0 1-5-3z" fill="${c}" ${o}/><path d="M84 112h32l-3 5H87z" fill="#0003"/>`
+ :k.includes('saat')?`<path d="M78 48 82 6h36l4 42zM78 112l4 42h36l4-42z" fill="${c}" ${o}/><rect x="64" y="42" width="72" height="76" rx="21" fill="${c}" ${o}/><rect x="70" y="48" width="60" height="64" rx="16" fill="#17171c"/><circle cx="100" cy="80" r="21" fill="none" stroke="#c92a16" stroke-width="6" stroke-dasharray="100 32" stroke-linecap="round"/><circle cx="100" cy="80" r="12" fill="none" stroke="#ffd23f" stroke-width="6" stroke-dasharray="52 24" stroke-linecap="round"/><rect x="136" y="66" width="6" height="16" rx="3" fill="${c}" ${o}/>`
+ :k.includes('kulak')?`<path d="M50 100V82a50 50 0 0 1 100 0v18" fill="none" stroke="#0004" stroke-width="13"/><path d="M50 100V82a50 50 0 0 1 100 0v18" fill="none" stroke="${c}" stroke-width="10"/><rect x="38" y="84" width="30" height="56" rx="14" fill="${c}" ${o}/><rect x="132" y="84" width="30" height="56" rx="14" fill="${c}" ${o}/><rect x="62" y="90" width="12" height="44" rx="6" fill="#2a2526"/><rect x="126" y="90" width="12" height="44" rx="6" fill="#2a2526"/>`
+ :`<path d="M100 104v26a16 16 0 0 0 32 0v-10a14 14 0 0 1 28 0v32" fill="none" stroke="#a08f8a" stroke-width="6"/><rect x="62" y="34" width="76" height="72" rx="14" fill="${c}" ${o}/><path d="M118 34h6a14 14 0 0 1 14 14v44a14 14 0 0 1-14 14h-6z" ${s}/><path d="M82 34V14M118 34V14" stroke="#8b8f96" stroke-width="7" stroke-linecap="round"/><rect x="90" y="92" width="20" height="7" rx="3.5" fill="#2a2526"/>`;
+ return `<svg viewBox="0 0 200 160" aria-hidden="true">${g}</svg>`};
+
+/* Durum. items: {p:[kategori,marka,model,seçenek,renk], sap, d?: Excel'deki ad} */
+let items=[],path=[],admin=false,busy=false,KEY=null,cur=null;
+let recent=[];try{recent=JSON.parse(localStorage.getItem('sap-son')||'[]')}catch{}
+const under=p=>items.filter(i=>p.every((v,k)=>low(i.p[k])===low(v)));
+const opts=p=>{const m=new Map();for(const i of under(p)){const v=i.p[p.length],k=low(v);m.has(k)?m.get(k).n++:m.set(k,{v,n:1})}return[...m.values()]};
+const size=s=>{const a=[...s.replace(/\(.*\)/,'').matchAll(/(\d+(?:[.,]\d+)?)\s*(tb)?/gi)].map(m=>parseFloat(m[1].replace(',','.'))*(m[2]?1024:1));return a.length?a.at(-1)*1e4+a[0]:0};
+const sortOpts=(o,d)=>o.sort((a,b)=>d===0?((ORDER.indexOf(low(a.v))+1||99)-(ORDER.indexOf(low(b.v))+1||99)||cmp(a.v,b.v)):d===2?cmp(b.v,a.v):d===3?size(a.v)-size(b.v)||cmp(a.v,b.v):cmp(a.v,b.v));
+/* Televizyonda inç modele bağlı olduğu için ayrıca sorulmaz */
+const isTv=()=>low(path[0]||'')==='televizyon';
+const skip=()=>{while(path.length===3||path.length===4){const o=opts(path);if(o.length===1&&(!o[0].v||isTv()))path=[...path,o[0].v];else break}};
+const back=n=>{while(n>2&&(path[n]===''||(n===3&&isTv())))n--;return path.slice(0,n)};
+const label=p=>p.slice(1).filter(Boolean).join(' · ');
+
+function go(p,push=true){path=p;skip();admin=false;$('q').value='';draw();scrollTo(0,0);
+  if(push){const h=path.length?'adim-'+path.length:'baslangic';if(location.hash!=='#'+h)location.hash=h}}
+function up(){if(admin){if(busy)return;admin=false;reset();draw();return}
+  if($('q').value){$('q').value='';draw();return}
+  go(back(path.length-1))}
+addEventListener('hashchange',()=>{const n=+(location.hash.match(/^#adim-(\d)$/)||[0,0])[1];
+  if(cur&&n<path.length&&!busy){path=back(n);admin=false;draw()}});
+
+const NEU='#d3d5da',known=c=>c&&HEX.some(h=>low(c).includes(h[0]));
+/* Renk sütunu boşsa ürün adında geçen renk kullanılır, o da yoksa açık gri */
+const SOZ=[['siyah|black','#212124'],['beyaz|white','#f7f6f3'],['lacivert|navy','#26355c'],['mavi|blue|turkuaz','#7fa3cb'],['kırmızı|red|bordo','#c9352b'],['pembe|pink|roze','#f0b3c4'],['yeşil|green|mint','#8fb59a'],['mor|lila|lavanta|purple|moru','#a48fcb'],['turuncu|orange','#e8702a'],['sarı|yellow','#f2cf5b'],['gold|altın','#e2c79a'],['krem|bej','#e6d8bf'],['kahverengi|taba','#7a4d33'],['gümüş|silver','#d9dadd'],['gri|grey|antrasit|grafit','#8b8d93']].map(([a,h])=>[new RegExp('(?:^| )(?:'+a+')(?:[ıiuüsn]{0,3})(?= |$)','g'),h]);
+const RM=new Map(),ad=i=>i.p.slice(1).join(' ')+' '+(i.d||'');
+const renk=i=>{if(known(i.p[4]))return hex(i.p[4]);const t=low(i.p.slice(2).join(' ')).replace(/altın uçlu|kırmızı ışık|mavi ışık/g,'');if(RM.has(t))return RM.get(t);let e=-1,h='';for(const[r,x]of SOZ)for(const m of t.matchAll(r))if(m.index>e){e=m.index;h=x}RM.set(t,h);return h};
+const kind=i=>Cizim.tur(i.p[0],ad(i));
+const pic=(i,h=renk(i))=>{const t=kind(i);return t?`<svg viewBox="0 0 200 160" aria-hidden="true">${Cizim.ciz(t,h||NEU,i.p[1])}</svg>`:art(i.p[0],h||NEU)};
+const shades=l=>{const m=new Map();for(const i of l){const h=renk(i);if(h)m.set(h,(m.get(h)||0)+1)}return[...m].sort((a,b)=>b[1]-a[1]).map(x=>x[0])};
+const tone=c=>'t'+Math.max(0,ORDER.indexOf(low(c)))%6;
+/* Markanın en çok bulunan, birbirinden farklı ürünleri */
+const pick=(l,n)=>{const m=new Map();for(const i of l){const k=kind(i);m.has(k)?m.get(k).push(i):m.set(k,[i])}
+  const g=[...m.values()].sort((a,b)=>b.length-a.length),out=[],hs=new Set();
+  const take=a=>{const i=a.find(x=>!out.includes(x)&&!hs.has(renk(x)))||a.find(x=>!out.includes(x));if(i){out.push(i);hs.add(renk(i))}};
+  for(const a of g)if(out.length<n)take(a);
+  if(out.length<n&&g.length)for(const i of g[0])if(out.length<n&&renk(i)&&!hs.has(renk(i))){out.push(i);hs.add(renk(i))}
+  return out};
+const fan=(l,c)=>{if(/telefon|saat/.test(low(c))){const f=pick(l,3);return`<div class="fan">${f.map(i=>pic(i)).join('')}</div>`}
+  if(isTvCat(c)){const m=[...l].sort((a,b)=>size(b.p[3])-size(a.p[3]))[0];return`<div class="fan">${pic(m)}</div>`}
+  const f=pick(l,2);return f.length>1?`<div class="duo">${f.map(i=>pic(i)).join('')}</div>`:pic(f[0])};
+const isTvCat=c=>low(c)==='televizyon';
+const rows=l=>`<div class="list">${l.map(i=>`<button type="button" data-sap="${items.indexOf(i)}"><span class="pic ${tone(i.p[0])}">${pic(i)}</span><b>${esc(i.p[2])}<small>${esc([i.p[1],i.p[3],i.p[4]].filter(Boolean).join(' · '))}</small></b><small>${esc(i.sap)}</small></button>`).join('')}</div>`;
+
+const hits=q=>{const w=low(q).split(' ');return items.filter(i=>{const t=low(i.p.join(' ')+' '+i.sap+' '+(i.d||''))+' '+low(i.p.join('')).replace(/ /g,'');return w.every(x=>t.includes(x))})};
+function draw(){
+  const v=$('view'),q=low($('q').value),d=path.length,ask=ASK[low(path[0]||'')]||[];
+  $('admin').hidden=!admin||!KEY;$('lock').hidden=!admin||!!KEY;v.hidden=admin;$('q').hidden=admin;$('crumbs').hidden=admin||!!q;
+  $('back').hidden=!admin&&!d&&!q;$('brand').hidden=!$('back').hidden;
+  $('manage').hidden=admin||d>0||!!q;
+  const note='Liste: '+when(cur.date)+(cur.only?' · sadece bu cihazda':'');
+  $('note').hidden=!note;$('note').firstChild.textContent=note;
+  $('crumbs').innerHTML=path.map((x,i)=>x?`<button type="button" data-c="${i}" aria-label="${esc(x)}, değiştir">${esc(x)}</button>`:'').join('');
+  $('crumbs').scrollLeft=1e4;
+  if(admin){$('title').textContent='Excel yükle';return}
+  $('title').textContent=q?'Arama':d===5?'SAP kodu':['Hangi ürün?','Hangi marka?',ask[0]||'Hangi model?',ask[1]||'Kaç GB?',ask[2]||'Hangi renk?'][d];
+  if(q){const f=hits(q);
+    v.innerHTML=f.length?`<p class="soft" style="margin-bottom:10px">${f.length} sonuç${f.length>60?', ilk 60 gösteriliyor':''}</p>`+rows(f.slice(0,60)):'<div class="empty"><h2>Sonuç yok</h2><p>Daha kısa yaz ya da SAP kodunun bir bölümünü dene.</p></div>';return}
+  if(d===5){const l=under(path),i=l[0];if(!i){go(path.slice(0,2));return}
+    v.innerHTML=`<div class="res ${tone(i.p[0])}">${pic(i)}<p><b>${esc(label(i.p))}</b></p>${l.length>1?`<span class="tag">Bu üründe ${l.length} kod var</span>`:''}${l.map((x,k)=>`<div class="multi">${l.length>1&&x.d?`<p class="soft">${esc(x.d)}</p>`:''}<p class="code">${esc(x.sap)}</p><button type="button" class="main" data-copy="${k}">Kodu kopyala</button></div>`).join('')}<button type="button" class="sec" id="fresh">Yeni ürün</button></div>`;
+    v.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(l[b.dataset.copy].sap);b.textContent='Kopyalandı'}catch{b.textContent='Koda basılı tutup kopyala'}setTimeout(()=>b.textContent='Kodu kopyala',2000)});
+    $('fresh').onclick=()=>go([]);
+    recent=[i.sap,...recent.filter(x=>x!==i.sap)].slice(0,4);try{localStorage.setItem('sap-son',JSON.stringify(recent))}catch{}return}
+  const o=sortOpts(opts(path),d);
+  if(!o.length&&d){path=path.slice(0,-1);draw();return}
+  const TC=['#e8702a','#d9dadd','#c9dfe8','#f0b3c4','#2b3a5c','#f7f6f3'];
+  if(d===0){const r=recent.map(s=>items.find(i=>i.sap===s)).filter(Boolean);
+    v.innerHTML=`<div class="tiles">${o.map((x,k)=>`<button type="button" class="t${k%6}" data-v="${esc(x.v)}">${art(x.v,TC[k%6])}<span><b>${esc(x.v)}</b><small>${x.n} ürün</small></span></button>`).join('')}</div>`+(r.length?`<section class="recent"><h2>Son baktıkların</h2>${rows(r)}</section>`:'')}
+  else{const c=path[0],t=tone(c),of=x=>under([...path,x.v]),nm=x=>esc(x.v||'Belirtilmemiş');
+    if(d===1)v.innerHTML=`<div class="tiles">${o.map((x,k)=>`<button type="button" class="t${k%6}" data-v="${esc(x.v)}">${fan(of(x),c)}<span><b>${nm(x)}</b><small>${x.n} ürün</small></span></button>`).join('')}</div>`;
+    else if(d===3&&o.every(x=>/^\d+ (GB|TB)$/.test(x.v)))v.innerHTML=`<div class="tiles gb">${o.map(x=>`<button type="button" class="${t}" data-v="${esc(x.v)}"><b>${esc(x.v.split(' ')[0])}<span>${esc(x.v.split(' ')[1])}</span></b><small>${new Set(of(x).map(i=>low(i.p[4]))).size} renk</small></button>`).join('')}</div>`;
+    else if(d===4&&o.every(x=>known(x.v)&&x.v.length<24))v.innerHTML=`<div class="tiles">${o.map(x=>`<button type="button" class="${t}" data-v="${esc(x.v)}">${pic(of(x)[0])}<b>${nm(x)}</b></button>`).join('')}</div>`;
+    else v.innerHTML=`<div class="list rich">${o.map(x=>{const h=shades(of(x));return`<button type="button" data-v="${esc(x.v)}"><span class="pic ${t}">${pic(of(x).find(i=>renk(i)===h[0])||of(x)[0])}</span><b>${nm(x)}${d===2&&h.length>1?`<span class="sw">${h.slice(0,8).map(y=>`<span style="background:${y}"></span>`).join('')}</span>`:''}</b><i aria-hidden="true">›</i></button>`}).join('')}</div>`}
+}
+$('view').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v!==undefined)go([...path,b.dataset.v]);else if(b.dataset.sap)go(items[b.dataset.sap].p.slice())};
+$('crumbs').onclick=e=>{const b=e.target.closest('button');if(b)go(path.slice(0,+b.dataset.c))};
+$('back').onclick=up;$('q').oninput=draw;$('manage').onclick=openAdmin;
+
+/* Şifreleme ve depolama */
+const un=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0)),b64=u=>{u=new Uint8Array(u);let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)};
+const get=k=>{try{return localStorage.getItem(k)}catch{return null}},set=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v);return true}catch{return false}};
+const enc=async t=>{const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},KEY,new TextEncoder().encode(t))),o=new Uint8Array(12+c.length);o.set(iv);o.set(c,12);return b64(o)};
+const dec=async(b,k=KEY)=>{const d=un(b);return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},k,d.slice(12)))};
+const asFile=t=>{try{const o=JSON.parse(t);return o&&(o.box||Array.isArray(o.rows))&&o.date?{...o,text:t}:null}catch{return null}};
+/* Git'in dosya kimliği: GitHub'daki liste elimdekiyle aynı mı diye bakmak için */
+const gitSha=async t=>{const b=new TextEncoder().encode(t),h=new TextEncoder().encode('blob '+b.length+'\0'),a=new Uint8Array(h.length+b.length);a.set(h);a.set(b,h.length);return[...new Uint8Array(await crypto.subtle.digest('SHA-1',a))].map(x=>x.toString(16).padStart(2,'0')).join('')};
+const openFile=async(f,k=KEY)=>(f.rows||JSON.parse(await dec(f.box,k)).rows).map(r=>r[6]?{p:r.slice(0,5),sap:r[5],d:r[6]}:{p:r.slice(0,5),sap:r[5]});
+const pack=(rows,date)=>{const f={v:2,date,rows};return{...f,text:JSON.stringify(f)}};
+const makeFile=l=>pack(l.map(i=>i.d?[...i.p,i.sap,i.d]:[...i.p,i.sap]),new Date().toISOString());
+const timed=(u,o={},ms=20000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);return fetch(u,{...o,signal:c.signal}).finally(()=>clearTimeout(t))};
+async function remote(){try{const r=await timed('sap-liste.json?t='+Date.now(),{cache:'no-store'},8000);return r.ok?asFile(await r.text()):null}catch{return null}}
+const local=()=>{const f=asFile(get('sap-liste'));if(f)f.only=get('sap-yerel')==='1';return f};
+const keepLocal=(f,only)=>{const ok=set('sap-liste',f.text);set('sap-yerel',only&&ok?'1':null);return ok};
+async function use(f,k){items=await openFile(f,k);cur=f}
+async function moveToken(){const t=get('sap-token');if(!t)return;try{await dec(t)}catch{try{set('sap-token',await enc(await dec(t,await newKey(un(await dec(ESKI))))))}catch{}}}
+const newKey=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
+/* Açılış: önce cihazdaki liste, sonra sitedeki daha yeniyse o. Eski sürümün şifreli kaydı bir kez çevrilir. */
+/* Tarayıcı eski sürümü saklamışsa yenisine geçer. Program her değiştiğinde SURUM ve excel.js?v= birlikte artar. */
+const SURUM='20261226f';
+async function fresh(){try{const r=await timed('index.html?t='+Date.now(),{cache:'no-store'},8000);if(!r.ok)return true;const v=((await r.text()).match(/const SURUM='([^']+)'/)||[])[1];
+  if(!v||v===SURUM||sessionStorage.getItem('sap-surum')===v)return true;sessionStorage.setItem('sap-surum',v);location.replace('index.html?v='+v);return false}catch{return true}}
+async function start(){let l=local();
+  if(l?.box)try{const o=await openFile(l,await newKey(un(get('sap-anahtar'))));l={...pack(o.map(i=>i.d?[...i.p,i.sap,i.d]:[...i.p,i.sap]),l.date),only:l.only};keepLocal(l,l.only)}catch{l=null}
+  set('sap-anahtar',null);
+  if(l){await use(l);draw()}
+  const r=await remote();
+  if(r?.rows&&(!cur||r.date>cur.date)&&!admin&&!busy){await use(r);keepLocal(r,false);draw()}
+  if(!cur){$('view').innerHTML='<div class="empty"><h2>Listeye ulaşılamadı</h2><p>İnternetini kontrol edip tekrar dene.</p><button type="button" class="main" id="again">Tekrar dene</button></div>';$('again').onclick=()=>{$('view').innerHTML='<p class="soft">Liste yükleniyor…</p>';start()}}}
+$('lf').onsubmit=async e=>{e.preventDefault();const p=$('pw').value.trim().normalize('NFC');if(!p){$('lm').textContent='Şifreyi yaz.';return}
+  if(!globalThis.crypto?.subtle){$('lm').textContent='Bu tarayıcı desteklemiyor. Sayfayı https adresiyle Chrome veya Safari\'de aç.';return}
+  $('open').disabled=true;$('lm').textContent='Açılıyor…';
+  try{const b=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);
+    const raw=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:un(SALT),iterations:ROUNDS},b,256);
+    const k=await newKey(raw);await dec(KONTROL,k);KEY=k;await moveToken();$('pw').value='';$('lm').textContent='';if(admin){reset();draw();scrollTo(0,0)}}
+  catch{$('lm').textContent='Şifre yanlış. Tekrar dene.'}
+  $('open').disabled=false};
+$('show').onchange=()=>$('pw').type=$('show').checked?'text':'password';
+
+
+/* Excel */
+const ROLE=[['kod','SAP kodu'],['desc','Ürün adı'],['cat','Kategori'],['brand','Marka'],['model','Model'],['s','Hafıza'],['c','Renk']];
+let sheets=[],gs=null,plan=null,badl=[],rem=new Set();
+const secs=(m,p,s)=>{$('mapper').hidden=!m;$('plan').hidden=!p;$('savebox').hidden=!s;$('remover').hidden=!!(m||p)};
+function reset(){rem.clear();$('rq').value='';$('rl').innerHTML='';$('rm').textContent='';sheets=[];gs=plan=null;badl=[];$('xf').value='';$('xn').textContent='Excel dosyasını seç';$('xm').textContent=$('sm').textContent=$('tm').textContent='';$('dropm').checked=false;secs(0,0,0);$('undo').hidden=!get('sap-onceki');tokState()}
+function openAdmin(){admin=true;reset();draw();scrollTo(0,0);if(!KEY)$('pw').focus()}
+async function pickFile(f){if(!f||busy)return;reset();$('xn').textContent=f.name;$('xm').textContent='Okunuyor…';busy=true;if(!await fresh()){busy=false;return}
+  try{sheets=(await SapExcel.read(f)).filter(s=>s.rows.some(r=>r.some(c=>c!=='')));
+    if(!sheets.length)$('xm').textContent='Dosyada dolu satır bulunamadı.';
+    else{const sc=sheets.map(s=>SapExcel.guess(s.rows).score);
+      $('sheet').innerHTML=sheets.map((s,i)=>`<option value="${i}">${esc(s.name)}</option>`).join('');$('sheet').value=sc.indexOf(Math.max(...sc));$('shl').hidden=sheets.length<2;$('xm').textContent='';pickSheet()}}
+  catch(x){$('xm').textContent=/password|encrypt/i.test(x.message)?'Dosya parolalı. Excel\'de parolayı kaldırıp yeniden seç.':'Dosya okunamadı. Excel\'de xlsx olarak kaydedip yeniden dene.'}
+  busy=false}
+const colName=i=>{let s='',n=i+1;while(n){s=String.fromCharCode(65+(n-1)%26)+s;n=(n-1)/26|0}return s};
+function pickSheet(){const r=sheets[$('sheet').value].rows;gs=SapExcel.guess(r);const W=Math.max(...r.slice(0,200).map(x=>x.length)),o=[];
+  for(let j=0;j<W;j++){const h=gs.head>=0?String(r[gs.head][j]??'').trim():'',x=String((r.slice(gs.head+1).find(x=>x[j]!==''&&x[j]!==undefined)||[])[j]??'').slice(0,24),t=[h,x].filter(Boolean).join(': ');if(t)o.push(`<option value="${j}">${colName(j)} · ${esc(t)}</option>`)}
+  $('cols').innerHTML=ROLE.map(([k,n])=>`<label>${n}<select id="m-${k}" data-r="${k}"><option value="">Yok</option>${o.join('')}</select></label>`).join('');
+  for(const[k]of ROLE)$('m-'+k).value=gs.map[k]??'';compute()}
+function compute(){$('sm').textContent=$('xm').textContent='';plan=null;const m=gs.map,stop=t=>{secs(1,0,0);$('xm').textContent=t};
+  if(m.kod===undefined)return stop('SAP kodunun hangi sütunda olduğunu seç.');
+  if(m.desc===undefined&&m.model===undefined)return stop('Ürün adının ya da modelin hangi sütunda olduğunu seç.');
+  const b=SapExcel.build(sheets[$('sheet').value].rows,gs.head,m,items);badl=b.bad;gs.list=b.list;
+  if(!b.list.length)return stop('Bu sütunlarla ürün bulunamadı. Sütunları kontrol et.');
+  review()}
+const nm=i=>esc(label(i.p)||i.p[0]);
+const lst=(t,a,f)=>a.length?`<details><summary>${t} (${a.length})</summary><ul>${a.slice(0,200).map(x=>'<li>'+f(x)+'</li>').join('')}${a.length>200?`<li>ve ${a.length-200} satır daha</li>`:''}</ul></details>`:'';
+function review(){const all=$('dropm').checked,d=SapExcel.diff(items,gs.list,all);plan={next:d.next};
+  $('nums').innerHTML=[[d.add.length,'yeni ürün'],[d.chg.length,'kodu değişen'],[d.same.length+d.ren.length,'zaten listede'],[badl.length,'okunamayan satır']].map(([n,t])=>`<div><b>${n}</b>${t}</div>`).join('');
+  $('dropl').hidden=!d.gone.length;$('dropt').textContent=`Excel'de olmayan ${d.gone.length} ürünü listeden sil`;
+  $('lists').innerHTML=lst('Yeni ürünler',d.add,x=>`<b>${nm(x)}</b> · ${esc(x.p[0])}<span>${esc(x.sap)}${x.d?' · Excel: '+esc(x.d):''}</span>`)
+    +lst('Kodu değişenler',d.chg,x=>`<b>${nm(x.now)}</b><span>${esc(x.old.sap)} → ${esc(x.now.sap)}</span>`)
+    +lst('Adı düzeltilenler',d.ren,x=>`<b>${nm(x.now)}</b><span>Önce: ${nm(x.old)}</span>`)
+    +lst("Excel'de olmayanlar",d.gone,x=>`<b>${nm(x)}</b><span>${esc(x.sap)}</span>`)
+    +lst('Okunamayan satırlar',badl,x=>`<b>${x.row}. satır:</b> ${esc(x.why)}<span>${esc(x.name)}</span>`);
+  const n=d.add.length+d.chg.length+d.ren.length+(all?d.gone.length:0);secs(1,1,n>0||cur.only);
+  $('xm').textContent=n?'':cur.only?'Excel ile bu cihazdaki liste aynı. Diğer telefonlara göndermek için "Herkes için güncelle"ye bas.':'Liste zaten güncel, değişecek bir şey yok.'}
+$('xf').onchange=e=>pickFile(e.target.files[0]);
+for(const t of['dragover','dragleave','drop'])$('drop').addEventListener(t,e=>{e.preventDefault();$('drop').classList.toggle('over',t==='dragover');if(t==='drop')pickFile(e.dataTransfer.files[0])});
+$('sheet').onchange=pickSheet;$('dropm').onchange=review;
+$('cols').onchange=e=>{const k=e.target.dataset.r;if(e.target.value==='')delete gs.map[k];else gs.map[k]=+e.target.value;compute()};
+$('undo').onclick=async()=>{const f=asFile(get('sap-onceki'));if(!f||busy)return;reset();secs(0,0,1);$('remover').hidden=true;
+  try{const l=await openFile(f);plan={next:l};$('sm').textContent=`${when(f.date)} tarihli, ${l.length} ürünlük listeye dönülecek. Onaylamak için bir düğmeye bas.`}catch{$('sm').textContent='Önceki liste açılamadı.'}};
+
+/* Ürün çıkar */
+function remDraw(){const q=$('rq').value.trim(),sel=items.filter(i=>rem.has(i.sap)),f=q?hits(q).filter(i=>!rem.has(i.sap)):[];
+  $('rl').innerHTML=sel.length||f.length?`<div class="list">${[...sel,...f.slice(0,30)].map(i=>`<button type="button" data-rem="${esc(i.sap)}" aria-pressed="${rem.has(i.sap)}"><b>${esc(i.p[2])}<small>${esc([i.p[1],i.p[3],i.p[4],i.sap].filter(Boolean).join(' · '))}</small></b><small>${rem.has(i.sap)?'Geri al':'Çıkar'}</small></button>`).join('')}</div>`:'';
+  $('rm').textContent=[sel.length?sel.length+' ürün çıkarılacak. Kaydetmek için aşağıdaki düğmeye bas.':'',q&&!f.length?(sel.length?'Başka sonuç yok.':'Sonuç yok.'):f.length>30?f.length+' sonuç var, ilk 30 gösteriliyor.':''].filter(Boolean).join('\n');
+  plan=sel.length?{next:items.filter(i=>!rem.has(i.sap))}:null;$('savebox').hidden=!sel.length;$('sm').textContent=''}
+$('rq').oninput=remDraw;
+$('rl').onclick=e=>{const b=e.target.closest('[data-rem]');if(!b||busy)return;const s=b.dataset.rem;rem.has(s)?rem.delete(s):rem.add(s);remDraw();[...$('rl').querySelectorAll('[data-rem]')].find(x=>x.dataset.rem===s)?.focus({preventScroll:true})};
+
+/* Kaydet */
+const token=async()=>{const t=get('sap-token');if(!t)return'';try{return await dec(t)}catch{return''}};
+const heads=t=>({Authorization:'Bearer '+t,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'});
+async function tokState(){const t=await token();$('toks').textContent=t?'kayıtlı':'girilmedi';$('tokdel').hidden=!t}
+$('tf').onsubmit=async e=>{e.preventDefault();const t=$('tok').value.trim(),m=$('tm');if(!t){m.textContent='Anahtarı yapıştır.';return}m.textContent='Kontrol ediliyor…';
+  try{const r=await timed(API+'?ref=main',{headers:heads(t),cache:'no-store'});if(!r.ok){m.textContent=r.status===401?'Anahtar geçersiz ya da süresi dolmuş.':'Anahtar bu projeye ulaşamıyor. '+PROJE+' seçili mi, bak.';return}
+    set('sap-token',await enc(t));$('tok').value='';m.textContent='Anahtar kaydedildi.';tokState()}catch{m.textContent='GitHub\'a ulaşılamadı. İnternetini kontrol et.'}};
+$('tokdel').onclick=()=>{set('sap-token',null);$('tm').textContent='Anahtar bu cihazdan silindi.';tokState()};
+async function done(f,only){set('sap-onceki',cur.text);const kept=keepLocal(f,only);await use({...f,only});busy=false;reset();go([]);
+  $('note').firstChild.textContent=(only?`Bu cihazda güncellendi: ${items.length} ürün. Diğer telefonlar değişmedi.`:`Herkes için güncellendi: ${items.length} ürün. Diğer telefonlara birkaç dakikada ulaşır.`)+(kept?'':' Bu cihazda yer kalmadığı için saklanamadı.')}
+$('loc').onclick=async()=>{if(busy||!plan)return;busy=true;try{await done(await makeFile(plan.next),true)}catch{$('sm').textContent='Kaydedilemedi, tekrar dene.'}busy=false};
+$('pub').onclick=async()=>{if(busy||!plan)return;const t=await token(),m=$('sm');
+  if(!t){m.textContent='Önce yayın anahtarını gir. Bir kez yeterli.';$('tokd').open=true;$('tok').focus();return}
+  busy=true;$('pub').disabled=$('loc').disabled=true;m.textContent='Gönderiliyor…';
+  try{let sha;const g=await timed(API+'?ref=main',{headers:heads(t),cache:'no-store'});
+    if(g.ok)sha=(await g.json()).sha;else if(g.status!==404)throw{status:g.status};
+    if(sha&&sha!==await gitSha(cur.text)){const r=await timed(API+'?ref=main',{headers:{...heads(t),Accept:'application/vnd.github.raw+json'},cache:'no-store'}),f=r.ok?asFile(await r.text()):null;
+      if(f&&f.date>cur.date){await use(f);keepLocal(f,false);if(gs?.list)review();else if(rem.size)remDraw();m.textContent='Liste bu arada başka bir cihazdan güncellenmiş. Farkları yeniledim, kontrol edip tekrar gönder.';return}}
+    const f=await makeFile(plan.next),r=await timed(API,{method:'PUT',headers:{...heads(t),'Content-Type':'application/json'},body:JSON.stringify({message:'SAP listesini güncelle',branch:'main',content:b64(new TextEncoder().encode(f.text)),...(sha?{sha}:{})})},60000);
+    if(!r.ok)throw{status:r.status};await done(f,false)}
+  catch(x){m.textContent=x.status===401?'Anahtarın süresi dolmuş ya da silinmiş. Yeni anahtar gir.':x.status===403||x.status===404?'Anahtarın yazma izni yok. Contents izni "Read and write" olmalı.':x.status===409||x.status===422?'Liste aynı anda değişti. Tekrar dene.':'Gönderilemedi. İnternetini kontrol edip tekrar dene.'}
+  finally{busy=false;$('pub').disabled=$('loc').disabled=false}};
+
+start();if(location.protocol!=='file:')fresh();
+}
+</script>
+</body>
+</html>
